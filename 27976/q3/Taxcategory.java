@@ -1,0 +1,21 @@
+package q3;
+
+public class Taxcategory extends TaxAuthority {
+    protected String categoryName;
+    protected double rate;
+    protected String code;
+
+    public Taxcategory(int id, String authorityName, String region, String email,
+                       String categoryName, double rate, String code)
+            throws TaxDataException {
+        super(id, authorityName, region, email);
+
+        if (rate <= 0) throw new TaxDataException("Rate must be > 0");
+        if (code.length() < 3) throw new TaxDataException("Code must be at least 3 chars");
+
+        this.categoryName = categoryName;
+        this.rate = rate;
+        this.code = code;
+    }
+}
+
